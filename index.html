@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124b91">
+  <meta name="description" content="北航学生课程项目。查看 2026 新生杯和学院路杯的赛程、比分和逐球记录。">
+  <title>北航校园足球赛事中心</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./sports.css">
+  <link rel="stylesheet" href="./extra.css">
+  <script defer src="./sports-data.js"></script>
+  <script defer src="./extra-data.js"></script>
+  <script defer src="./sports.js"></script>
+  <script defer src="./extra.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="hdr">
+    <div class="container hdr-in">
+      <a class="brand" href="#/" aria-label="北航校园足球赛事中心首页"><img src="./favicon.svg" width="28" height="28" alt=""><strong>北航校园足球</strong><em>赛事中心</em></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#/" data-nav="sports">赛事</a>
+        <a href="#/news" data-nav="news">资讯</a>
+        <a href="./mini-preview/">小程序预览</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="container">
+    <noscript>开启浏览器 JavaScript 后即可查询赛程、比分和榜单。</noscript>
+  </main>
+  <footer class="ftr">
+    <div class="container ftr-in">
+      <div><strong>北航校园足球赛事中心</strong><p>北航学生课程项目 · 赛事资料公开展示</p></div>
+      <div><strong>赛事</strong><a href="#/competitions/fresh-2026">2026 新生杯</a><a href="#/matches/road-final">学院路杯决赛</a></div>
+      <div><strong>更多</strong><a href="#/news">北航足协资讯</a><a href="./mini-preview/">小程序预览</a></div>
+      <div><strong>数据来源</strong><p>新生杯赛程与赛果工作簿<br>学院路杯决赛裁判报告</p><p>比赛时间为北京时间</p></div>
+    </div>
+  </footer>
+</body>
+</html>

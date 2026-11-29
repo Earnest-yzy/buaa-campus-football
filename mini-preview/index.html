@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>小程序页面预览 · 北航校园足球</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#152b48;font-family:system-ui,sans-serif}main{max-width:960px;margin:auto;padding:32px 24px;display:grid;grid-template-columns:minmax(210px,300px) minmax(0,377px);gap:52px;align-items:start;justify-content:center}h1{font-size:24px;line-height:1.4;margin:12px 0}p{font-size:14px;color:#465b73;line-height:1.6}nav{display:grid;gap:8px;margin:22px 0}a{color:#124b91}nav a{display:block;border-radius:8px;padding:10px 14px;text-decoration:none;background:white;color:#233f60;border:1px solid #d8e2ee}nav a[aria-current=page]{background:#124b91;color:white;border-color:#124b91}iframe{background:white;width:100%;height:min(820px,calc(100dvh - 64px));min-height:360px;border:1px solid #bbc9da;border-radius:10px}@media(max-width:680px){main{display:block;padding:10px 0;max-width:377px}aside{padding:0 12px}h1{font-size:19px;margin:3px 0}p{font-size:12px;margin:3px 0}nav{display:flex;overflow-x:auto;gap:5px;margin:8px 0}nav a{white-space:nowrap;font-size:13px;padding:7px 10px}iframe{height:76dvh;border:0;border-radius:0}}
+</style></head><body><main><aside><a href="../index.html">← 返回赛事网站</a><h1>小程序页面预览</h1><p>切换页面可查看赛程、射手榜和比赛时间线。</p>
+<nav aria-label="切换预览页面"><a href="#fresh-1">第 1 场 · 四粒进球</a><a href="#fresh-7">第 7 场 · 同分钟进球</a><a href="#final">学院路杯决赛</a><a href="#schedule">赛事首页</a><a href="#scorers">射手榜</a></nav>
+</aside><iframe src="fresh-1.html" title="第 1 场 · 四粒进球"></iframe></main>
+<script>
+const links=Array.from(document.querySelectorAll('nav a'));
+const frame=document.querySelector('iframe');
+function selectPage(){
+ const selected=links.find(link=>link.hash===location.hash)||links[0];
+ for(const link of links)if(link===selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+ frame.title=selected.textContent;frame.src=selected.hash.slice(1)+'.html';
+}
+addEventListener('hashchange',selectPage);
+selectPage();
+</script></body></html>

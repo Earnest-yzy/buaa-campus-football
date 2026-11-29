@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>赛事</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+.phone { width: 375px; margin: 0 auto; background: #f2f5f9; }
+.navbar { height: 44px; background: #124B91; color: #fff; font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; position: relative; }
+.screen { background: #f2f5f9; min-height: 600px; }
+.view { display: block; }
+.text { display: inline; }
+.wx-scroll { overflow-x: auto; white-space: nowrap; }
+.wx-scroll::-webkit-scrollbar { display: none; }
+.screen {
+  background: #f2f5f9;
+  color: #16202c;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+.view, .text, .wx-scroll {
+  box-sizing: border-box;
+}
+.page {
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+.banner {
+  background: #124b91;
+  padding: 14px 14px 12px;
+  color: #ffffff;
+}
+.banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.banner-kicker {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.banner-title {
+  display: block;
+  margin-top: 5px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.banner-meta .dot {
+  background: rgba(255, 255, 255, 0.5);
+}
+.dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c3cbd6;
+  margin: 0 6px;
+}
+.tabs-wrap {
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+.tabs {
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.tab {
+  display: inline-block;
+  padding: 12px 13px 9px;
+  font-size: 14px;
+  color: #5a6675;
+  position: relative;
+}
+.tab-on {
+  color: #124b91;
+  font-weight: 600;
+}
+.tab-underline {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 22px;
+  height: 3px;
+  margin-left: -11px;
+  border-radius: 1.5px;
+  background: #124b91;
+}
+.tab-on .tab-underline {
+  display: block;
+}
+.tab-body {
+  background: #ffffff;
+  border-radius: 0 0 9px 9px;
+  padding: 3px 12px 12px;
+}
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8eff9;
+  color: #124b91;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 9px;
+  flex-shrink: 0;
+}
+.rank {
+  width: 26px;
+  text-align: center;
+  font-size: 13px;
+  color: #124b91;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.rank-top {
+  color: #c0271f;
+}
+.table-row {
+  display: flex;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 0.5px solid #eef2f7;
+}
+.sc-head {
+  display: flex;
+  align-items: center;
+  padding: 7px 0 5px;
+  border-bottom: 0.5px solid #e6ebf2;
+  font-size: 11px;
+  color: #93a0b0;
+}
+.sc-head-rank {
+  width: 26px;
+  text-align: center;
+}
+.sc-head-name {
+  flex: 1;
+  margin-left: 39px;
+}
+.sc-head-team {
+  width: 90px;
+}
+.sc-head-goals {
+  width: 40px;
+  text-align: right;
+}
+.sc-row {
+  padding: 8px 0;
+}
+.sc-name-box {
+  flex: 1;
+  min-width: 0;
+}
+.sc-name {
+  display: block;
+  font-size: 14px;
+  color: #16202c;
+  line-height: 1.35;
+  word-break: break-all;
+}
+.sc-team {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  color: #7a8798;
+}
+.sc-goals {
+  width: 40px;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 700;
+  color: #124b91;
+}
+.table-src {
+  margin-top: 9px;
+  font-size: 10px;
+  color: #a3aebc;
+  line-height: 1.6;
+}
+.phone { width: min(100%, 375px); } a { color: inherit; text-decoration: none; } a:focus-visible { outline: 3px solid #2394dc; outline-offset: -3px; }</style>
+</head><body>
+<div class="phone">
+<div class="navbar">赛事</div>
+<div class="screen"><div class="view page"><div class="view banner"><div class="view banner-top"><span class="text banner-kicker">北航校园足球赛事中心</span></div><span class="text banner-title">2026 新生杯</span><div class="view banner-meta"><span class="text">10 支球队</span><span class="text dot"></span><span class="text">38 场比赛</span><span class="text dot"></span><span class="text">沙河 / 学院路</span><span class="text dot"></span><span class="text">进行中</span></div></div><div class="view tabs-wrap"><div class="wx-scroll tabs"><a class="view tab" href="./index.html#schedule" target="_top"><span class="text">赛程</span><div class="view tab-underline"></div></a><a class="view tab tab-on" href="./index.html#scorers" target="_top"><span class="text">射手榜</span><div class="view tab-underline"></div></a></div></div><div class="view tab-body"><div class="view sc-head"><span class="text sc-head-rank">名次</span><span class="text sc-head-name">球员</span><span class="text sc-head-team">球队</span><span class="text sc-head-goals">进球</span></div><div class="view table-row sc-row"><span class="text rank rank-top">1</span><div class="view avatar">赵</div><div class="view sc-name-box"><span class="text sc-name">赵子淇</span><span class="text sc-team">传源书院</span></div><span class="text sc-goals">9</span></div><div class="view table-row sc-row"><span class="text rank rank-top">2</span><div class="view avatar">杨</div><div class="view sc-name-box"><span class="text sc-name">杨尔晨</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">8</span></div><div class="view table-row sc-row"><span class="text rank rank-top">3</span><div class="view avatar">金</div><div class="view sc-name-box"><span class="text sc-name">金龙宽</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">7</span></div><div class="view table-row sc-row"><span class="text rank">4</span><div class="view avatar">苏</div><div class="view sc-name-box"><span class="text sc-name">苏行</span><span class="text sc-team">传源书院</span></div><span class="text sc-goals">6</span></div><div class="view table-row sc-row"><span class="text rank">4</span><div class="view avatar">张</div><div class="view sc-name-box"><span class="text sc-name">张明凯</span><span class="text sc-team">北京学院</span></div><span class="text sc-goals">6</span></div><div class="view table-row sc-row"><span class="text rank">4</span><div class="view avatar">陶</div><div class="view sc-name-box"><span class="text sc-name">陶昱辰</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">6</span></div><div class="view table-row sc-row"><span class="text rank">7</span><div class="view avatar">曹</div><div class="view sc-name-box"><span class="text sc-name">曹昊元</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">4</span></div><div class="view table-row sc-row"><span class="text rank">8</span><div class="view avatar">张</div><div class="view sc-name-box"><span class="text sc-name">张之栋</span><span class="text sc-team">冯如书院</span></div><span class="text sc-goals">3</span></div><div class="view table-row sc-row"><span class="text rank">8</span><div class="view avatar">乔</div><div class="view sc-name-box"><span class="text sc-name">乔赫远</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">3</span></div><div class="view table-row sc-row"><span class="text rank">8</span><div class="view avatar">陆</div><div class="view sc-name-box"><span class="text sc-name">陆梓熠</span><span class="text sc-team">传源书院</span></div><span class="text sc-goals">3</span></div><div class="view table-row sc-row"><span class="text rank">8</span><div class="view avatar">李</div><div class="view sc-name-box"><span class="text sc-name">李国涵</span><span class="text sc-team">知行书院</span></div><span class="text sc-goals">3</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">吴</div><div class="view sc-name-box"><span class="text sc-name">吴诺轩</span><span class="text sc-team">沈元-中法</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">林</div><div class="view sc-name-box"><span class="text sc-name">林家宏</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">孙</div><div class="view sc-name-box"><span class="text sc-name">孙靖童</span><span class="text sc-team">北京学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">贾</div><div class="view sc-name-box"><span class="text sc-name">贾程雯</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">吴</div><div class="view sc-name-box"><span class="text sc-name">吴瑞佳</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">刘</div><div class="view sc-name-box"><span class="text sc-name">刘泽宇</span><span class="text sc-team">北京学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">何</div><div class="view sc-name-box"><span class="text sc-name">何霖源</span><span class="text sc-team">沈元-中法</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">徐</div><div class="view sc-name-box"><span class="text sc-name">徐子扬</span><span class="text sc-team">北京学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">陈</div><div class="view sc-name-box"><span class="text sc-name">陈昀杰</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">梁</div><div class="view sc-name-box"><span class="text sc-name">梁瀚天</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">李</div><div class="view sc-name-box"><span class="text sc-name">李承骏</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">于</div><div class="view sc-name-box"><span class="text sc-name">于林毅</span><span class="text sc-team">传源书院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">12</span><div class="view avatar">杨</div><div class="view sc-name-box"><span class="text sc-name">杨子皓</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">2</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">刘</div><div class="view sc-name-box"><span class="text sc-name">刘奕冉</span><span class="text sc-team">沈元-中法</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">李</div><div class="view sc-name-box"><span class="text sc-name">李志豪</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">付</div><div class="view sc-name-box"><span class="text sc-name">付翔宇</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">姚</div><div class="view sc-name-box"><span class="text sc-name">姚佳旭</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">杨</div><div class="view sc-name-box"><span class="text sc-name">杨天博</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">刘</div><div class="view sc-name-box"><span class="text sc-name">刘清源</span><span class="text sc-team">传源书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">江</div><div class="view sc-name-box"><span class="text sc-name">江琦盛</span><span class="text sc-team">沈元-中法</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">姚</div><div class="view sc-name-box"><span class="text sc-name">姚铭禹</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">徐</div><div class="view sc-name-box"><span class="text sc-name">徐艺杰</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">贺</div><div class="view sc-name-box"><span class="text sc-name">贺星铭</span><span class="text sc-team">冯如书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">王</div><div class="view sc-name-box"><span class="text sc-name">王镇然</span><span class="text sc-team">冯如书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">雷</div><div class="view sc-name-box"><span class="text sc-name">雷君瑜</span><span class="text sc-team">北京学院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">杨</div><div class="view sc-name-box"><span class="text sc-name">杨竣涵</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">孙</div><div class="view sc-name-box"><span class="text sc-name">孙浩正</span><span class="text sc-team">冯如书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">杨</div><div class="view sc-name-box"><span class="text sc-name">杨博</span><span class="text sc-team">知行书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">马</div><div class="view sc-name-box"><span class="text sc-name">马旭洋</span><span class="text sc-team">知行书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">阿</div><div class="view sc-name-box"><span class="text sc-name">阿布都拉</span><span class="text sc-team">士嘉书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">谭</div><div class="view sc-name-box"><span class="text sc-name">谭皓</span><span class="text sc-team">士嘉书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">王</div><div class="view sc-name-box"><span class="text sc-name">王超凡</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">程</div><div class="view sc-name-box"><span class="text sc-name">程楚航</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">寇</div><div class="view sc-name-box"><span class="text sc-name">寇德江</span><span class="text sc-team">士嘉书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">闫</div><div class="view sc-name-box"><span class="text sc-name">闫家赫</span><span class="text sc-team">士谔书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">雷</div><div class="view sc-name-box"><span class="text sc-name">雷浩宇</span><span class="text sc-team">沈元-中法</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">周</div><div class="view sc-name-box"><span class="text sc-name">周子言</span><span class="text sc-team">飞行学院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">潘</div><div class="view sc-name-box"><span class="text sc-name">潘宣屹</span><span class="text sc-team">知行书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">江</div><div class="view sc-name-box"><span class="text sc-name">江楚岩</span><span class="text sc-team">守锷书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">林</div><div class="view sc-name-box"><span class="text sc-name">林景忆</span><span class="text sc-team">知行书院</span></div><span class="text sc-goals">1</span></div><div class="view table-row sc-row"><span class="text rank">25</span><div class="view avatar">吴</div><div class="view sc-name-box"><span class="text sc-name">吴浩铭</span><span class="text sc-team">致真-强基</span></div><span class="text sc-goals">1</span></div><div class="view table-src">来源　2026 新生杯赛事赛程数据 · 射手榜</div></div></div></div>
+
+</div>
+</body></html>

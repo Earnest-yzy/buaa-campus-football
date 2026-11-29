@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>比赛详情</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+.phone { width: 375px; margin: 0 auto; background: #f2f5f9; }
+.navbar { height: 44px; background: #124B91; color: #fff; font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; position: relative; }
+.screen { background: #f2f5f9; min-height: 600px; }
+.view { display: block; }
+.text { display: inline; }
+.wx-scroll { overflow-x: auto; white-space: nowrap; }
+.wx-scroll::-webkit-scrollbar { display: none; }
+.screen {
+  background: #f2f5f9;
+  color: #16202c;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+.view, .text, .wx-scroll {
+  box-sizing: border-box;
+}
+.page {
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+.tabs-wrap {
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+.tabs {
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.tab {
+  display: inline-block;
+  padding: 12px 13px 9px;
+  font-size: 14px;
+  color: #5a6675;
+  position: relative;
+}
+.tab-on {
+  color: #124b91;
+  font-weight: 600;
+}
+.tab-underline {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 22px;
+  height: 3px;
+  margin-left: -11px;
+  border-radius: 1.5px;
+  background: #124b91;
+}
+.tab-on .tab-underline {
+  display: block;
+}
+.tab-body {
+  background: #ffffff;
+  border-radius: 0 0 9px 9px;
+  padding: 3px 12px 12px;
+}
+.status-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.st-finished {
+  background: #e8f5ee;
+  color: #14764b;
+}
+.score-head {
+  background: #124b91;
+  color: #ffffff;
+  padding: 12px 14px 13px;
+}
+.sh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.sh-comp {
+  color: rgba(255, 255, 255, 0.78);
+}
+.sh-main {
+  display: flex;
+  align-items: center;
+  margin-top: 9px;
+}
+.sh-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sh-side-right {
+  align-items: flex-end;
+  text-align: right;
+}
+.sh-team {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-all;
+}
+.sh-label {
+  margin-top: 2px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.sh-center {
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sh-score {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+.sh-foot {
+  margin-top: 9px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 5px 0 3px;
+}
+.lg {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+  margin-bottom: 4px;
+}
+.lg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  margin-right: 4px;
+}
+.lg-text {
+  font-size: 11px;
+  color: #6a7787;
+}
+.dot-goal {
+  background: #17875a;
+}
+.dot-yellow {
+  background: #e8a33d;
+}
+.dot-red {
+  background: #c9302c;
+}
+.dot-sub {
+  background: #124b91;
+}
+.dot-note {
+  background: #93a0b0;
+}
+.timeline {
+  position: relative;
+  padding: 10px 0 5px;
+}
+.tl-axis {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: #dfe7f1;
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 0;
+  position: relative;
+}
+.tl-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.tl-cell-left {
+  justify-content: flex-end;
+  padding-right: 13px;
+}
+.tl-cell-right {
+  justify-content: flex-start;
+  padding-left: 13px;
+}
+.tl-mid {
+  width: 48px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.tl-min {
+  font-size: 12px;
+  font-weight: 600;
+  color: #124b91;
+  background: #ffffff;
+  padding: 0 3px;
+  line-height: 1.4;
+}
+.tl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 3px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px #dfe7f1;
+}
+.tl-card {
+  
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6px 7px;
+  background: #f5f8fd;
+  border: 0.5px solid #e6eef8;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.tl-card-left {
+  align-items: flex-end;
+  text-align: right;
+}
+.tl-card-left .tl-head {
+  flex-direction: row-reverse;
+}
+.tl-card-left .tl-num {
+  margin-left: 0;
+  margin-right: 3px;
+}
+.tl-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin: 0;
+  color: #ffffff;
+}
+.kb-goal {
+  background: #17875a;
+}
+.tl-text {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  word-break: break-all;
+  color: #16202c;
+}
+.sh-pills {
+  display: flex;
+  align-items: center;
+}
+.sh-phase {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-right: 5px;
+}
+.goal-meta {
+  margin: 2px 12px 5px;
+  padding: 8px 9px;
+  border-radius: 6px;
+  background: #f2f6fb;
+}
+.gm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gm-state {
+  font-size: 12px;
+  font-weight: 600;
+  color: #124b91;
+}
+.gm-count {
+  font-size: 10.5px;
+  color: #124b91;
+}
+.gm-src {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: #93a0b0;
+}
+.gs-partial {
+  background: #fdf7ec;
+}
+.gs-partial .gm-state, .gs-partial .gm-count {
+  color: #8a5a0a;
+}
+.tl-head {
+  display: flex;
+  align-items: center;
+}
+.tl-num {
+  margin-left: 3px;
+  font-size: 9.5px;
+  color: #6a7787;
+}
+.phone { width: min(100%, 375px); } a { color: inherit; text-decoration: none; } a:focus-visible { outline: 3px solid #2394dc; outline-offset: -3px; }</style>
+</head><body>
+<div class="phone">
+<div class="navbar">比赛详情</div>
+<div class="screen"><div class="view page"><div class="view score-head"><div class="view sh-top"><span class="text sh-comp">2026 新生杯 · 第2轮</span><div class="view sh-pills"><span class="text sh-phase">赛后记录</span><span class="text status-pill st-finished">完场</span></div></div><div class="view sh-main"><div class="view sh-side"><span class="text sh-team">传源书院</span><span class="text sh-label">主队</span></div><div class="view sh-center"><span class="text sh-score">8 : 2</span></div><div class="view sh-side sh-side-right"><span class="text sh-team">冯如书院</span><span class="text sh-label">客队</span></div></div><div class="view sh-foot"><span class="text">10月24日 周六 · 13:30-15:00 · 学院路小足北起1号</span></div></div><div class="view tabs-wrap"><div class="wx-scroll tabs"><div class="view tab tab-on"><span class="text">赛况</span><div class="view tab-underline"></div></div></div></div><div class="view tab-body"><div class="view goal-meta gs-partial"><div class="view gm-top"><span class="text gm-state">部分收录</span><span class="text gm-count">已收录 8 / 10 球</span></div><span class="text gm-src">来源　《新生杯赛果.xlsx》</span></div><div class="view legend"><div class="view lg"><span class="text lg-dot dot-goal"></span><span class="text lg-text">进球</span></div><div class="view lg"><span class="text lg-dot dot-yellow"></span><span class="text lg-text">黄牌</span></div><div class="view lg"><span class="text lg-dot dot-red"></span><span class="text lg-text">红牌</span></div><div class="view lg"><span class="text lg-dot dot-sub"></span><span class="text lg-text">换人</span></div><div class="view lg"><span class="text lg-dot dot-note"></span><span class="text lg-text">说明</span></div></div><div class="view timeline"><div class="view tl-axis"></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">11 号</span></div><span class="text tl-text">第2分 苏行(传源,11号)</span></div></div><div class="view tl-mid"><span class="text tl-min">2'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"></div><div class="view tl-mid"><span class="text tl-min">3'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"><div class="view tl-card"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">17 号</span></div><span class="text tl-text">第3分 孙浩正(冯如,17号)</span></div></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">16 号</span></div><span class="text tl-text">第6分 赵子淇(传源,16号)</span></div></div><div class="view tl-mid"><span class="text tl-min">6'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">16 号</span></div><span class="text tl-text">第20分 赵子淇(传源,16号)</span></div></div><div class="view tl-mid"><span class="text tl-min">20'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">11 号</span></div><span class="text tl-text">第29分 苏行(传源,11号)</span></div></div><div class="view tl-mid"><span class="text tl-min">29'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">16 号</span></div><span class="text tl-text">第45分 赵子淇(传源,16号)</span></div></div><div class="view tl-mid"><span class="text tl-min">45'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">11 号</span></div><span class="text tl-text">第49分 苏行(传源,11号)</span></div></div><div class="view tl-mid"><span class="text tl-min">49'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"></div><div class="view tl-mid"><span class="text tl-min">49'</span><span class="text tl-dot dot-goal"></span></div><div class="view tl-cell tl-cell-right"><div class="view tl-card"><div class="view tl-head"><span class="text tl-badge kb-goal">进球</span><span class="text tl-num">25 号</span></div><span class="text tl-text">第49分 张之栋(冯如,25号)</span></div></div></div></div></div></div></div>
+</div>
+</body></html>

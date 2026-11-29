@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>赛事</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+.phone { width: 375px; margin: 0 auto; background: #f2f5f9; }
+.navbar { height: 44px; background: #124B91; color: #fff; font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; position: relative; }
+.screen { background: #f2f5f9; min-height: 600px; }
+.view { display: block; }
+.text { display: inline; }
+.wx-scroll { overflow-x: auto; white-space: nowrap; }
+.wx-scroll::-webkit-scrollbar { display: none; }
+.screen {
+  background: #f2f5f9;
+  color: #16202c;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+.view, .text, .wx-scroll {
+  box-sizing: border-box;
+}
+.page {
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+.banner {
+  background: #124b91;
+  padding: 14px 14px 12px;
+  color: #ffffff;
+}
+.banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.banner-kicker {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.banner-title {
+  display: block;
+  margin-top: 5px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.banner-meta .dot {
+  background: rgba(255, 255, 255, 0.5);
+}
+.dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c3cbd6;
+  margin: 0 6px;
+}
+.tabs-wrap {
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+.tabs {
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.tab {
+  display: inline-block;
+  padding: 12px 13px 9px;
+  font-size: 14px;
+  color: #5a6675;
+  position: relative;
+}
+.tab-on {
+  color: #124b91;
+  font-weight: 600;
+}
+.tab-underline {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 22px;
+  height: 3px;
+  margin-left: -11px;
+  border-radius: 1.5px;
+  background: #124b91;
+}
+.tab-on .tab-underline {
+  display: block;
+}
+.tab-body {
+  background: #ffffff;
+  border-radius: 0 0 9px 9px;
+  padding: 3px 12px 12px;
+}
+.status-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.st-scheduled {
+  background: #eef2f7;
+  color: #4c5a6b;
+}
+.st-finished {
+  background: #e8f5ee;
+  color: #14764b;
+}
+.match-card {
+  padding: 10px 0 9px;
+  border-bottom: 0.5px solid #eef2f7;
+}
+.m-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.m-round {
+  font-size: 11px;
+  color: #7a8798;
+}
+.m-body {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+.m-team {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-all;
+  padding-right: 6px;
+}
+.m-team-away {
+  text-align: right;
+  padding-right: 0;
+  padding-left: 6px;
+}
+.m-score {
+  min-width: 75px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #124b91;
+  letter-spacing: 1px;
+}
+.m-score-tbd {
+  font-size: 13px;
+  font-weight: 500;
+  color: #93a0b0;
+  letter-spacing: 0;
+}
+.m-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #7a8798;
+}
+.group-head {
+  margin: 11px 0 2px;
+  font-size: 12px;
+  color: #124b91;
+  font-weight: 600;
+  background: #f5f8fc;
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0 1px;
+  font-size: 11px;
+  color: #7a8798;
+}
+.table-src {
+  margin-top: 9px;
+  font-size: 10px;
+  color: #a3aebc;
+  line-height: 1.6;
+}
+.phone { width: min(100%, 375px); } a { color: inherit; text-decoration: none; } a:focus-visible { outline: 3px solid #2394dc; outline-offset: -3px; }</style>
+</head><body>
+<div class="phone">
+<div class="navbar">赛事</div>
+<div class="screen"><div class="view page"><div class="view banner"><div class="view banner-top"><span class="text banner-kicker">北航校园足球赛事中心</span></div><span class="text banner-title">2026 新生杯</span><div class="view banner-meta"><span class="text">10 支球队</span><span class="text dot"></span><span class="text">38 场比赛</span><span class="text dot"></span><span class="text">沙河 / 学院路</span><span class="text dot"></span><span class="text">进行中</span></div></div><div class="view tabs-wrap"><div class="wx-scroll tabs"><a class="view tab tab-on" href="./index.html#schedule" target="_top"><span class="text">赛程</span><div class="view tab-underline"></div></a><a class="view tab" href="./index.html#scorers" target="_top"><span class="text">射手榜</span><div class="view tab-underline"></div></a></div></div><div class="view tab-body"><div class="view list-head"><span class="text">共 38 场</span></div><div class="view group-head">10月18日 周日</div><a class="view match-card" href="./index.html#fresh-1" target="_top"><div class="view m-top"><span class="text m-round">第1轮 · 第 1 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">士谔书院</span><div class="view m-score">4 : 0</div><span class="text m-team m-team-away">知行书院</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">沙河东区南侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-2" target="_top"><div class="view m-top"><span class="text m-round">第1轮 · 第 2 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">飞行学院</span><div class="view m-score">4 : 0</div><span class="text m-team m-team-away">士嘉书院</span></div><div class="view m-foot"><span class="text">17:00-18:30</span><span class="text dot"></span><span class="text">沙河东区南侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-4" target="_top"><div class="view m-top"><span class="text m-round">第1轮 · 第 4 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">致真-强基</span><div class="view m-score">5 : 4</div><span class="text m-team m-team-away">冯如书院</span></div><div class="view m-foot"><span class="text">17:00-18:30</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-5" target="_top"><div class="view m-top"><span class="text m-round">第1轮 · 第 5 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">传源书院</span><div class="view m-score">4 : 1</div><span class="text m-team m-team-away">沈元-中法</span></div><div class="view m-foot"><span class="text">18:30-20:00</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><div class="view group-head">10月21日 周三</div><a class="view match-card" href="../index.html#/matches/fresh-3" target="_top"><div class="view m-top"><span class="text m-round">第1轮 · 第 3 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">守锷书院</span><div class="view m-score">0 : 7</div><span class="text m-team m-team-away">北京学院</span></div><div class="view m-foot"><span class="text">19:30-21:00</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><div class="view group-head">10月24日 周六</div><a class="view match-card" href="./index.html#fresh-7" target="_top"><div class="view m-top"><span class="text m-round">第2轮 · 第 7 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">传源书院</span><div class="view m-score">8 : 2</div><span class="text m-team m-team-away">冯如书院</span></div><div class="view m-foot"><span class="text">13:30-15:00</span><span class="text dot"></span><span class="text">学院路小足北起1号</span></div></a><div class="view group-head">10月25日 周日</div><a class="view match-card" href="../index.html#/matches/fresh-6" target="_top"><div class="view m-top"><span class="text m-round">第2轮 · 第 6 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">致真-强基</span><div class="view m-score">7 : 3</div><span class="text m-team m-team-away">知行书院</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">学院路小足北起1号</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-8" target="_top"><div class="view m-top"><span class="text m-round">第2轮 · 第 8 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">士谔书院</span><div class="view m-score">5 : 1</div><span class="text m-team m-team-away">士嘉书院</span></div><div class="view m-foot"><span class="text">13:30-15:00</span><span class="text dot"></span><span class="text">学院路小足北起1号</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-9" target="_top"><div class="view m-top"><span class="text m-round">第2轮 · 第 9 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">沈元-中法</span><div class="view m-score">2 : 2</div><span class="text m-team m-team-away">北京学院</span></div><div class="view m-foot"><span class="text">16:30-18:00</span><span class="text dot"></span><span class="text">学院路小足北起1号</span></div></a><div class="view group-head">11月1日 周日</div><a class="view match-card" href="../index.html#/matches/fresh-11" target="_top"><div class="view m-top"><span class="text m-round">第3轮 · 第 11 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">士谔书院</span><div class="view m-score">4 : 0</div><span class="text m-team m-team-away">守锷书院</span></div><div class="view m-foot"><span class="text">13:30-15:00</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-12" target="_top"><div class="view m-top"><span class="text m-round">第3轮 · 第 12 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">知行书院</span><div class="view m-score">1 : 2</div><span class="text m-team m-team-away">士嘉书院</span></div><div class="view m-foot"><span class="text">16:30-18:00</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-13" target="_top"><div class="view m-top"><span class="text m-round">第3轮 · 第 13 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">冯如书院</span><div class="view m-score">0 : 3</div><span class="text m-team m-team-away">沈元-中法</span></div><div class="view m-foot"><span class="text">10:00-11:30</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-14" target="_top"><div class="view m-top"><span class="text m-round">第3轮 · 第 14 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">北京学院</span><div class="view m-score">3 : 1</div><span class="text m-team m-team-away">传源书院</span></div><div class="view m-foot"><span class="text">16:30-18:00</span><span class="text dot"></span><span class="text">学院路小足1号</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-15" target="_top"><div class="view m-top"><span class="text m-round">第3轮 · 第 15 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">致真-强基</span><div class="view m-score">1 : 4</div><span class="text m-team m-team-away">飞行学院</span></div><div class="view m-foot"><span class="text">18:00-19:30</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><div class="view group-head">11月4日 周三</div><a class="view match-card" href="../index.html#/matches/fresh-10" target="_top"><div class="view m-top"><span class="text m-round">第2轮 · 第 10 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">飞行学院</span><div class="view m-score">3 : 0</div><span class="text m-team m-team-away">守锷书院</span></div><div class="view m-foot"><span class="text">12:30-13:50</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><div class="view group-head">11月7日 周六</div><a class="view match-card" href="../index.html#/matches/fresh-16" target="_top"><div class="view m-top"><span class="text m-round">第4轮 · 第 16 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">沈元-中法</span><div class="view m-score">1 : 4</div><span class="text m-team m-team-away">士谔书院</span></div><div class="view m-foot"><span class="text">14:30-16:00</span><span class="text dot"></span><span class="text">学院路小足1号</span></div></a><div class="view group-head">11月8日 周日</div><a class="view match-card" href="../index.html#/matches/fresh-17" target="_top"><div class="view m-top"><span class="text m-round">第4轮 · 第 17 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">北京学院</span><div class="view m-score">1 : 1</div><span class="text m-team m-team-away">致真-强基</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-18" target="_top"><div class="view m-top"><span class="text m-round">第4轮 · 第 18 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">知行书院</span><div class="view m-score">2 : 1</div><span class="text m-team m-team-away">守锷书院</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">沙河东区南侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-19" target="_top"><div class="view m-top"><span class="text m-round">第4轮 · 第 19 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">冯如书院</span><div class="view m-score">0 : 5</div><span class="text m-team m-team-away">飞行学院</span></div><div class="view m-foot"><span class="text">16:30-18:00</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-20" target="_top"><div class="view m-top"><span class="text m-round">第4轮 · 第 20 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">士嘉书院</span><div class="view m-score">1 : 7</div><span class="text m-team m-team-away">传源书院</span></div><div class="view m-foot"><span class="text">16:30-18:00</span><span class="text dot"></span><span class="text">沙河东区南侧</span></div></a><div class="view group-head">11月14日 周六</div><a class="view match-card" href="../index.html#/matches/fresh-21" target="_top"><div class="view m-top"><span class="text m-round">第5轮 · 第 21 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">飞行学院</span><div class="view m-score">0 : 1</div><span class="text m-team m-team-away">传源书院</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-22" target="_top"><div class="view m-top"><span class="text m-round">第5轮 · 第 22 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">士嘉书院</span><div class="view m-score">0 : 3</div><span class="text m-team m-team-away">北京学院</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">沙河东区南侧</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-23" target="_top"><div class="view m-top"><span class="text m-round">第5轮 · 第 23 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">守锷书院</span><div class="view m-score">0 : 6</div><span class="text m-team m-team-away">致真-强基</span></div><div class="view m-foot"><span class="text">20:00-21:30</span><span class="text dot"></span><span class="text">沙河东区北侧</span></div></a><div class="view group-head">11月15日 周日</div><a class="view match-card" href="../index.html#/matches/fresh-25" target="_top"><div class="view m-top"><span class="text m-round">第5轮 · 第 25 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">知行书院</span><div class="view m-score">3 : 0</div><span class="text m-team m-team-away">沈元-中法</span></div><div class="view m-foot"><span class="text">15:00-16:30</span><span class="text dot"></span><span class="text">学院路小足1号</span></div></a><div class="view group-head">11月21日 周六</div><a class="view match-card" href="../index.html#/matches/fresh-24" target="_top"><div class="view m-top"><span class="text m-round">第5轮 · 第 24 场</span><span class="text status-pill st-finished">完场</span></div><div class="view m-body"><span class="text m-team">冯如书院</span><div class="view m-score">1 : 1</div><span class="text m-team m-team-away">士谔书院</span></div><div class="view m-foot"><span class="text">20:00-21:30</span><span class="text dot"></span><span class="text">学院路小足1号</span></div></a><div class="view group-head">日期待定</div><a class="view match-card" href="../index.html#/matches/fresh-26" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-1/4决赛 · 第 26 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">联赛第1名</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">联赛第8名</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-27" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-1/4决赛 · 第 27 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">联赛第4名</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">联赛第5名</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-28" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-1/4决赛 · 第 28 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">联赛第2名</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">联赛第7名</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-29" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-1/4决赛 · 第 29 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">联赛第3名</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">联赛第6名</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-30" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-1至4名排位 · 第 30 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">QF1胜者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">QF2胜者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-31" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-1至4名排位 · 第 31 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">QF3胜者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">QF4胜者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-32" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-5至8名排位 · 第 32 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">QF1负者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">QF2负者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-33" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-5至8名排位 · 第 33 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">QF3负者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">QF4负者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-34" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-决赛 · 第 34 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">SF1胜者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">SF2胜者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-35" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-三四名 · 第 35 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">SF1负者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">SF2负者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-36" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-五六名 · 第 36 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">P1胜者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">P2胜者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-37" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-七八名 · 第 37 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">P1负者</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">P2负者</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><a class="view match-card" href="../index.html#/matches/fresh-38" target="_top"><div class="view m-top"><span class="text m-round">第二阶段-九十名 · 第 38 场</span><span class="text status-pill st-scheduled">未开始</span></div><div class="view m-body"><span class="text m-team">联赛第9名</span><div class="view m-score m-score-tbd">待定</div><span class="text m-team m-team-away">联赛第10名</span></div><div class="view m-foot"><span class="text">时间待定</span><span class="text dot"></span><span class="text">场地待定</span></div></a><div class="table-src">来源　2026 新生杯赛程及赛果表</div></div></div></div>
+
+</div>
+</body></html>

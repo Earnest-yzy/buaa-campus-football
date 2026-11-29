@@ -1,0 +1,1 @@
+window.TEAM_CAMPUSES = {"fresh-a3": "学院路", "fresh-b2": "学院路", "fresh-b1": "沙河", "fresh-c1": "沙河", "fresh-b4": "沙河", "fresh-c2": "学院路", "fresh-a1": "沙河", "fresh-a2": "沙河", "fresh-c3": "学院路", "fresh-b3": "学院路", "road-4": "学院路", "road-17": "学院路"};

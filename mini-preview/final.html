@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>比赛详情</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+.phone { width: 375px; margin: 0 auto; background: #f2f5f9; }
+.navbar { height: 44px; background: #124B91; color: #fff; font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; position: relative; }
+.screen { background: #f2f5f9; min-height: 600px; }
+.view { display: block; }
+.text { display: inline; }
+.wx-scroll { overflow-x: auto; white-space: nowrap; }
+.wx-scroll::-webkit-scrollbar { display: none; }
+.screen {
+  background: #f2f5f9;
+  color: #16202c;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+.view, .text, .wx-scroll {
+  box-sizing: border-box;
+}
+.page {
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+.hint {
+  font-size: 11px;
+  color: #7a8798;
+  line-height: 1.6;
+}
+.tabs-wrap {
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+.tabs {
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.tab {
+  display: inline-block;
+  padding: 12px 13px 9px;
+  font-size: 14px;
+  color: #5a6675;
+  position: relative;
+}
+.tab-on {
+  color: #124b91;
+  font-weight: 600;
+}
+.tab-underline {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 22px;
+  height: 3px;
+  margin-left: -11px;
+  border-radius: 1.5px;
+  background: #124b91;
+}
+.tab-on .tab-underline {
+  display: block;
+}
+.tab-body {
+  background: #ffffff;
+  border-radius: 0 0 9px 9px;
+  padding: 3px 12px 12px;
+}
+.status-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.st-finished {
+  background: #e8f5ee;
+  color: #14764b;
+}
+.score-head {
+  background: #124b91;
+  color: #ffffff;
+  padding: 12px 14px 13px;
+}
+.sh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.sh-comp {
+  color: rgba(255, 255, 255, 0.78);
+}
+.sh-main {
+  display: flex;
+  align-items: center;
+  margin-top: 9px;
+}
+.sh-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sh-side-right {
+  align-items: flex-end;
+  text-align: right;
+}
+.sh-team {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-all;
+}
+.sh-label {
+  margin-top: 2px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.sh-center {
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sh-score {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+.sh-pen {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #ffd98a;
+}
+.sh-foot {
+  margin-top: 9px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 5px 0 3px;
+}
+.lg {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+  margin-bottom: 4px;
+}
+.lg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  margin-right: 4px;
+}
+.lg-text {
+  font-size: 11px;
+  color: #6a7787;
+}
+.dot-goal {
+  background: #17875a;
+}
+.dot-yellow {
+  background: #e8a33d;
+}
+.dot-red {
+  background: #c9302c;
+}
+.dot-sub {
+  background: #124b91;
+}
+.dot-note {
+  background: #93a0b0;
+}
+.timeline {
+  position: relative;
+  padding: 10px 0 5px;
+}
+.tl-axis {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: #dfe7f1;
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 0;
+  position: relative;
+}
+.tl-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.tl-cell-left {
+  justify-content: flex-end;
+  padding-right: 13px;
+}
+.tl-cell-right {
+  justify-content: flex-start;
+  padding-left: 13px;
+}
+.tl-mid {
+  width: 48px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.tl-min {
+  font-size: 12px;
+  font-weight: 600;
+  color: #124b91;
+  background: #ffffff;
+  padding: 0 3px;
+  line-height: 1.4;
+}
+.tl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 3px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px #dfe7f1;
+}
+.tl-card {
+  
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6px 7px;
+  background: #f5f8fd;
+  border: 0.5px solid #e6eef8;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.tl-card-left {
+  align-items: flex-end;
+  text-align: right;
+}
+.tl-card-left .tl-head {
+  flex-direction: row-reverse;
+}
+.tl-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin: 0;
+  color: #ffffff;
+}
+.kb-yellow {
+  background: #e8a33d;
+}
+.kb-red {
+  background: #c9302c;
+}
+.kb-sub {
+  background: #124b91;
+}
+.tl-text {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  word-break: break-all;
+  color: #16202c;
+}
+.timeline-hint {
+  margin-top: 8px;
+}
+.sh-pills {
+  display: flex;
+  align-items: center;
+}
+.sh-phase {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-right: 5px;
+}
+.tl-head {
+  display: flex;
+  align-items: center;
+}
+.phone { width: min(100%, 375px); } a { color: inherit; text-decoration: none; } a:focus-visible { outline: 3px solid #2394dc; outline-offset: -3px; }</style>
+</head><body>
+<div class="phone">
+<div class="navbar">比赛详情</div>
+<div class="screen"><div class="view page"><div class="view score-head"><div class="view sh-top"><span class="text sh-comp">学院路杯 2026 · 决赛</span><div class="view sh-pills"><span class="text sh-phase">赛后记录</span><span class="text status-pill st-finished">完场</span></div></div><div class="view sh-main"><div class="view sh-side"><span class="text sh-team">4系</span><span class="text sh-label">主队</span></div><div class="view sh-center"><span class="text sh-score">0 : 0</span><span class="text sh-pen">点球决胜 5 : 3</span></div><div class="view sh-side sh-side-right"><span class="text sh-team">17系</span><span class="text sh-label">客队</span></div></div><div class="view sh-foot"><span class="text">11月21日 周六 · 时间待定 · 学院路小足1号</span></div></div><div class="view tabs-wrap"><div class="wx-scroll tabs"><div class="view tab tab-on"><span class="text">赛况</span><div class="view tab-underline"></div></div></div></div><div class="view tab-body"><div class="view legend"><div class="view lg"><span class="text lg-dot dot-goal"></span><span class="text lg-text">进球</span></div><div class="view lg"><span class="text lg-dot dot-yellow"></span><span class="text lg-text">黄牌</span></div><div class="view lg"><span class="text lg-dot dot-red"></span><span class="text lg-text">红牌</span></div><div class="view lg"><span class="text lg-dot dot-sub"></span><span class="text lg-text">换人</span></div><div class="view lg"><span class="text lg-dot dot-note"></span><span class="text lg-text">说明</span></div></div><div class="view timeline"><div class="view tl-axis"></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"></div><div class="view tl-mid"><span class="text tl-min">17'</span><span class="text tl-dot dot-yellow"></span></div><div class="view tl-cell tl-cell-right"><div class="view tl-card"><div class="view tl-head"><span class="text tl-badge kb-yellow">黄牌</span></div><span class="text tl-text">5号领到黄牌</span></div></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-sub">换人</span></div><span class="text tl-text">42号换上，13号换下</span></div></div><div class="view tl-mid"><span class="text tl-min">34'</span><span class="text tl-dot dot-sub"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"><div class="view tl-card tl-card-left"><div class="view tl-head"><span class="text tl-badge kb-red">红牌</span></div><span class="text tl-text">88号被罚令出场</span></div></div><div class="view tl-mid"><span class="text tl-min">34'</span><span class="text tl-dot dot-red"></span></div><div class="view tl-cell tl-cell-right"></div></div><div class="view tl-row"><div class="view tl-cell tl-cell-left"></div><div class="view tl-mid"><span class="text tl-min">47'</span><span class="text tl-dot dot-yellow"></span></div><div class="view tl-cell tl-cell-right"><div class="view tl-card"><div class="view tl-head"><span class="text tl-badge kb-yellow">黄牌</span></div><span class="text tl-text">8号领到黄牌</span></div></div></div></div><div class="hint timeline-hint">来源　2026 学院路杯决赛裁判报告</div></div></div></div>
+</div>
+</body></html>
