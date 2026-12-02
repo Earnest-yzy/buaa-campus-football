@@ -2,10 +2,7 @@
   "use strict";
   const main = document.getElementById("main");
   const tournament = "#/competitions/fresh-2026";
-  const newsUrl = "#/news/fresh-cup-round-two";
-  const original = "https://mp.weixin.qq.com/s/U-JCyyImsvBLK_vRbguQ-g";
-  const headline = "绿茵赴新章｜新生杯第二轮：传源书院、士谔书院分别取胜";
-  const newsCredit = '公众号「北航足协」 · <time datetime="2026-11-02">2026 年 11 月 2 日</time>';
+  const articles = window.NEWS_ARTICLES || [];
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, ch => ({
@@ -13,8 +10,21 @@
     })[ch]);
   }
 
-  function articleCard() {
-    return '<a class="home-article" href="' + newsUrl + '"><h3>' + headline + '</h3><span class="home-meta">' + newsCredit + '</span></a>';
+  function articleCredit(article) {
+    const [year, month, day] = article.date.split("-");
+    return `公众号「${escapeHtml(article.source)}」 · <time datetime="${escapeHtml(article.date)}">${year} 年 ${Number(month)} 月 ${Number(day)} 日</time>`;
+  }
+
+  function articleCard(article, heading) {
+    return `<a class="home-article" href="#/news/${encodeURIComponent(article.id)}">
+      <${heading}>${escapeHtml(article.title)}</${heading}>
+      <span class="home-meta">${articleCredit(article)}</span>
+    </a>`;
+  }
+
+  function articleList(items, heading) {
+    if (!items.length) return '<p>暂无已收录的推文。</p>';
+    return '<div class="news-list">' + items.map(article => articleCard(article, heading)).join("") + '</div>';
   }
 
   function stat(value, unit, href) {
@@ -74,29 +84,30 @@
             <a class="home-card" href="${tournament}/scorers"><h3>新生杯射手榜</h3><p>按来源名次查看球员和进球数。</p></a>
           </div>
         </section>
-        <section><div class="home-heading"><h2>北航足协资讯</h2><a class="home-link" href="#/news">查看资讯 →</a></div>${articleCard()}</section>
+        <section><div class="home-heading"><h2>北航足协资讯</h2><a class="home-link" href="#/news">查看全部推文 →</a></div>${articleList(articles.slice(0, 3), "h3")}</section>
       </div>`;
   }
 
-  function renderNews(isDetail) {
-    if (isDetail) {
+  function renderNews(article) {
+    if (article) {
       main.innerHTML = '<div class="news-heading"><a href="#/news" class="home-link">← 北航足协资讯</a></div>' +
-        '<article class="home-card news-detail"><h1>' + headline + '</h1><span class="home-meta">' + newsCredit +
-        '</span><p><a class="home-link" target="_blank" rel="noopener noreferrer" href="' + original + '">在微信公众平台阅读原文 ↗</a></p></article>';
+        '<article class="home-card news-detail"><h1>' + escapeHtml(article.title) + '</h1><span class="home-meta">' + articleCredit(article) +
+        '</span><p><a class="home-link" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(article.url) + '">在微信公众平台阅读原文 ↗</a></p></article>';
     } else {
-      main.innerHTML = '<div class="news-heading"><h1>北航足协资讯</h1><p>已收录 1 篇</p></div>' + articleCard();
+      main.innerHTML = '<div class="news-heading"><h1>北航足协资讯</h1><p>已收录 ' + articles.length + ' 篇</p></div>' + articleList(articles, "h2");
     }
   }
 
   function route() {
     const parts = location.hash.slice(1).split("/").filter(Boolean);
     const news = parts[0] === "news";
+    const article = news && parts.length === 2 ? articles.find(item => item.id === parts[1]) : undefined;
     let title = "赛事";
     if (parts.length === 0) {
       renderHome();
-    } else if (news && (parts.length === 1 || (parts.length === 2 && parts[1] === "fresh-cup-round-two"))) {
-      renderNews(parts.length === 2);
-      title = parts.length === 2 ? headline : "北航足协资讯";
+    } else if (news && (parts.length === 1 || article)) {
+      renderNews(article);
+      title = article?.title || "北航足协资讯";
     } else if (window.ExtraViews?.render(main, parts) || window.SportsViews?.render(main, parts)) {
       title = main.querySelector("h1")?.textContent || "赛事";
     } else {

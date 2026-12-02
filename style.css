@@ -66,7 +66,8 @@ a.home-card:hover { border-color:var(--brand); }
 .home-match small { color:var(--ink-3); font-size:12px; }
 .home-match .arrow { margin-left:auto; color:var(--brand); }
 .home-article { display:block; padding:17px 19px; }
-.home-article h3 { font-size:16px; }
+.home-article h2,.home-article h3 { font-size:16px; }
+.news-list { display:grid; gap:10px; }
 .home-link { font-size:13px; color:var(--brand); }
 .home-link:hover { text-decoration:underline; }
 .news-heading { margin-bottom:20px; }
